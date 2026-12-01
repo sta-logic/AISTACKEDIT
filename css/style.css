@@ -622,3 +622,22 @@ body {
         overflow-y: auto;
     }
 }
+
+/* -- Klavye kısayolları penceresi: tuş kutuları -- */
+.shortcut-key {
+    font-family: 'Sofia Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: 0.02em;
+    color: #ffffff;
+    background-color: #a9583e;
+    padding: 2px 8px;
+    border-radius: 4px;
+    white-space: nowrap;
+}
+
+/* -- Logo yazısı -- */
+.logo-text {
+    font-size: 1.1rem;
+}

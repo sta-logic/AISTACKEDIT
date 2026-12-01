@@ -52,18 +52,18 @@ function generateToC(markdown) {
 async function showShortcuts() {
     const shortcutsHTML = `
         <div class="space-y-3 text-sm">
-            <div class="flex justify-between border-b border-hairline pb-1"><span>Kaydet (Export)</span><kbd class="bg-surface-dark-shortkey px-1 rounded text-[10px] font-bold">Ctrl+S</kbd></div>
-            <div class="flex justify-between border-b border-hairline pb-1"><span>Kalın</span><kbd class="bg-surface-dark-shortkey px-1 rounded text-[10px] font-bold">Ctrl+B</kbd></div>
-            <div class="flex justify-between border-b border-hairline pb-1"><span>İtalik</span><kbd class="bg-surface-dark-shortkey px-1 rounded text-[10px] font-bold">Ctrl+I</kbd></div>
-            <div class="flex justify-between border-b border-hairline pb-1"><span>Başlık (H1)</span><kbd class="bg-surface-dark-shortkey px-1 rounded text-[10px] font-bold">Ctrl+Shift+H</kbd></div>
-            <div class="flex justify-between border-b border-hairline pb-1"><span>Kod Bloğu</span><kbd class="bg-surface-dark-shortkey px-1 rounded text-[10px] font-bold">Ctrl+Shift+K</kbd></div>
-            <div class="flex justify-between border-b border-hairline pb-1"><span>Liste (Sırasız)</span><kbd class="bg-surface-dark-shortkey px-1 rounded text-[10px] font-bold">Ctrl+Shift+U</kbd></div>
-            <div class="flex justify-between border-b border-hairline pb-1"><span>Liste (Sıralı)</span><kbd class="bg-surface-dark-shortkey px-1 rounded text-[10px] font-bold">Ctrl+Shift+O</kbd></div>
-            <div class="flex justify-between border-b border-hairline pb-1"><span>Alıntı</span><kbd class="bg-surface-dark-shortkey px-1 rounded text-[10px] font-bold">Ctrl+Shift+Q</kbd></div>
-            <div class="flex justify-between border-b border-hairline pb-1"><span>Tablo</span><kbd class="bg-surface-dark-shortkey px-1 rounded text-[10px] font-bold">Alt+T</kbd></div>
-            <div class="flex justify-between border-b border-hairline pb-1"><span>Bul</span><kbd class="bg-surface-dark-shortkey px-1 rounded text-[10px] font-bold">Ctrl+F</kbd></div>
-            <div class="flex justify-between border-b border-hairline pb-1"><span>Bul ve Değiştir</span><kbd class="bg-surface-dark-shortkey px-1 rounded text-[10px] font-bold">Ctrl+H</kbd></div>
-            <div class="flex justify-between border-b border-hairline pb-1 text-brand-coral font-bold"><span>AI İzlerini Sil</span><kbd class="bg-surface-dark-shortkey px-1 rounded text-[10px]">Ctrl+Enter</kbd></div>
+            <div class="flex justify-between border-b border-hairline pb-1"><span>Kaydet (Export)</span><kbd class="shortcut-key">Ctrl+S</kbd></div>
+            <div class="flex justify-between border-b border-hairline pb-1"><span>Kalın</span><kbd class="shortcut-key">Ctrl+B</kbd></div>
+            <div class="flex justify-between border-b border-hairline pb-1"><span>İtalik</span><kbd class="shortcut-key">Ctrl+I</kbd></div>
+            <div class="flex justify-between border-b border-hairline pb-1"><span>Başlık (H1)</span><kbd class="shortcut-key">Ctrl+Shift+H</kbd></div>
+            <div class="flex justify-between border-b border-hairline pb-1"><span>Kod Bloğu</span><kbd class="shortcut-key">Ctrl+Shift+K</kbd></div>
+            <div class="flex justify-between border-b border-hairline pb-1"><span>Liste (Sırasız)</span><kbd class="shortcut-key">Ctrl+Shift+U</kbd></div>
+            <div class="flex justify-between border-b border-hairline pb-1"><span>Liste (Sıralı)</span><kbd class="shortcut-key">Ctrl+Shift+O</kbd></div>
+            <div class="flex justify-between border-b border-hairline pb-1"><span>Alıntı</span><kbd class="shortcut-key">Ctrl+Shift+Q</kbd></div>
+            <div class="flex justify-between border-b border-hairline pb-1"><span>Tablo</span><kbd class="shortcut-key">Alt+T</kbd></div>
+            <div class="flex justify-between border-b border-hairline pb-1"><span>Bul</span><kbd class="shortcut-key">Ctrl+F</kbd></div>
+            <div class="flex justify-between border-b border-hairline pb-1"><span>Bul ve Değiştir</span><kbd class="shortcut-key">Ctrl+H</kbd></div>
+            <div class="flex justify-between border-b border-hairline pb-1 text-brand-coral-active dark:text-brand-coral font-bold"><span>AI İzlerini Temizle</span><kbd class="shortcut-key">Ctrl+Enter</kbd></div>
         </div>
     `;
     await showModal('Klavye Kısayolları', shortcutsHTML, '', 'html');
