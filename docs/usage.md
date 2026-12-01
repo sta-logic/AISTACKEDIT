@@ -97,7 +97,7 @@ Uzun dokümanlarda başlıklar arasında kaybolmamak için:
 
 ### B. Gelişmiş Bul & Değiştir Kullanımı
 1. `Ctrl + F` (Bul) veya `Ctrl + H` (Bul ve Değiştir) kısayolu ile arama panelini açın.
-2. Aramak istediğiniz kelimeyi yazın (sayım büyük/küçük harf duyarlıdır). En az 2 karakter yazdığınızda sağ önizleme panelinde eşleşen kelimeler sarı renkle vurgulanır.
+2. Aramak istediğiniz kelimeyi yazın (arama büyük/küçük harf duyarsızdır). En az 2 karakter yazdığınızda sağ önizleme panelinde eşleşen kelimeler sarı renkle vurgulanır.
 3. Yön butonlarını (yukarı/aşağı ok) kullanarak eşleşmeler arasında gezinin. Aktif eşleşme turuncu renkle işaretlenecek ve ekran o kelimeye odaklanacaktır.
 4. Değiştirmek istediğiniz yeni kelimeyi yazıp **Değiştir** veya **Hepsini Değiştir** butonlarıyla toplu güncelleme yapın.
 

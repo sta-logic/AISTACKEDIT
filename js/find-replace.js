@@ -26,6 +26,16 @@ function toggleFindReplace(show, withReplace = true) {
     }
 }
 
+// Aranan metindeki regex özel karakterlerini kaçırır
+function escapeRegExp(text) {
+    return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+// Büyük/küçük harf duyarsız arama için ortak regex (vurgu, sayım ve değiştirme aynı mantığı kullanır)
+function buildFindRegex(query) {
+    return new RegExp(escapeRegExp(query), 'gi');
+}
+
 function onFindInput() {
     const query = document.getElementById('findInput').value;
     const activeItem = vfs.getItem(vfs.activeItemId);
@@ -37,10 +47,8 @@ function onFindInput() {
 
     const content = activeItem.content;
     findMatches = [];
-    let pos = content.indexOf(query);
-    while (pos !== -1) {
-        findMatches.push(pos);
-        pos = content.indexOf(query, pos + 1);
+    for (const m of content.matchAll(buildFindRegex(query))) {
+        findMatches.push(m.index);
     }
 
     currentMatchIndex = findMatches.length > 0 ? 0 : -1;
@@ -74,8 +82,7 @@ function highlightInPreview() {
     let html = marked.parse(activeItem.content);
 
     // Regex ile metin içindeki kelimeleri bulup wrap et (HTML taglerini atlayarak)
-    const escapedQuery = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    const regex = new RegExp(`(${escapedQuery})(?![^<]*>)`, 'gi');
+    const regex = new RegExp(`(${escapeRegExp(query)})(?![^<]*>)`, 'gi');
     let matchCount = 0;
     html = html.replace(regex, (match) => {
         const className = (matchCount === currentMatchIndex) ? 'search-highlight search-highlight-active' : 'search-highlight';
@@ -145,7 +152,7 @@ function replaceAll() {
     if (!activeItem || !query) return;
 
     const content = activeItem.content;
-    const newContent = content.split(query).join(replaceText);
+    const newContent = content.replace(buildFindRegex(query), () => replaceText);
 
     if (content !== newContent) {
         activeItem.content = newContent;

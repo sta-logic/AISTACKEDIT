@@ -147,9 +147,9 @@ Dosya ağacındaki herhangi bir öğeye sağ tıklandığında tarayıcının va
 
 `Ctrl + F` veya `Ctrl + H` ile tetiklenen panel, metin içerisinde gerçek zamanlı arama, eşleşme sayımı ve toplu değişim sağlar.
 
-* **Bul Girişi (`#findInput`)**: Yazılan karakterleri anlık olarak aktif dosyanın Markdown metninde arar. Sayım ve değiştirme **büyük/küçük harf duyarlıdır**.
+* **Bul Girişi (`#findInput`)**: Yazılan karakterleri anlık olarak aktif dosyanın Markdown metninde arar. Arama, sayım ve değiştirme **büyük/küçük harf duyarsızdır** (`NASA.Gov` yazınca `nasa.gov` da bulunur). Aranan metindeki `(`, `[`, `*`, `+`, `?` gibi özel karakterler düz metin olarak aranır.
 * **Maç Sayacı (`#findCount`)**: Metin içinde kaç eşleşme olduğunu ve şu an kaçıncısının seçili olduğunu gösterir (`Aktif / Toplam Eşleşme` formatında, örn: `3/14`).
-* **Önizlemede Vurgulama**: En az 2 karakterlik aramada (büyük/küçük harf duyarsız) arama yapılan metin, sağ önizleme panelinde sarı renkli arka planla (`.search-highlight`) vurgulanır. Aktif seçili olan eşleşme ise turuncu arka plan rengiyle (`.search-highlight-active`) işaretlenir ve otomatik olarak ekranın ortasına kaydırılır.
+* **Önizlemede Vurgulama**: En az 2 karakterlik aramada arama yapılan metin, sağ önizleme panelinde sarı renkli arka planla (`.search-highlight`) vurgulanır. Aktif seçili olan eşleşme ise turuncu arka plan rengiyle (`.search-highlight-active`) işaretlenir ve otomatik olarak ekranın ortasına kaydırılır.
 * **Sonraki (`findNext`) / Önceki (`findPrev`)**: Eşleşmeler arasında ileri-geri dolaşmayı sağlar.
 * **Değiştir (`replaceNext`)**: Sadece o an seçili olan aktif eşleşmeyi yeni değerle değiştirir.
 * **Hepsini Değiştir (`replaceAll`)**: Metindeki tüm eşleşmeleri tek tıkla yeni değerle değiştirir.
