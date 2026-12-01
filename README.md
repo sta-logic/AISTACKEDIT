@@ -9,6 +9,12 @@
 
 **[Canlı Demo: sta-logic.github.io/AISTACKEDIT](https://sta-logic.github.io/AISTACKEDIT/)**
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./docs/screenshot-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="./docs/screenshot-light.png">
+  <img alt="AISTACKEDIT arayüz görünümü" src="./docs/screenshot-dark.png">
+</picture>
+
 > **Çift tıkla çalışır.** Kurulum yok, derleme yok, sunucu yok, Node.js veya Python yok. Klasörü indirin, `index.html` dosyasına çift tıklayın, hepsi bu.
 
 AISTACKEDIT, saf HTML, CSS ve JavaScript ile yazılmış, tamamen istemci tarafında çalışan bir metin editörüdür. Bilinçli olarak framework, paket yöneticisi ve derleme adımı olmadan, yüksüz ve tek başına çalışacak şekilde tasarlandı. Tüm dosyalarınız tarayıcınızın yerel depolamasında (`localStorage`) tutulur, hiçbir veri bir sunucuya gönderilmez. Yazarlar, içerik üreticileri ve geliştiriciler için zengin biçimlendirilmiş Markdown veya HTML üretmeye odaklanır.
@@ -95,7 +101,9 @@ AISTACKEDIT/
 └── docs/
     ├── overview.md            # Mimari ve veri akışı
     ├── features.md            # Özellik ve fonksiyon referansı
-    └── usage.md               # Adım adım kullanım kılavuzu
+    ├── usage.md               # Adım adım kullanım kılavuzu
+    ├── screenshot-dark.png    # Karanlık tema arayüz ekran görüntüsü
+    └── screenshot-light.png   # Aydınlık tema arayüz ekran görüntüsü
 ```
 
 ## Dokümantasyon
