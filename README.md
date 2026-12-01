@@ -7,6 +7,8 @@
 ![Kurulum gerekmez](https://img.shields.io/badge/kurulum-gerekmez-e8a55a)
 ![Vanilla JS](https://img.shields.io/badge/JavaScript-Vanilla-141413)
 
+**[Canlı Demo: sta-logic.github.io/AISTACKEDIT](https://sta-logic.github.io/AISTACKEDIT/)**
+
 > **Çift tıkla çalışır.** Kurulum yok, derleme yok, sunucu yok, Node.js veya Python yok. Klasörü indirin, `index.html` dosyasına çift tıklayın, hepsi bu.
 
 AISTACKEDIT, saf HTML, CSS ve JavaScript ile yazılmış, tamamen istemci tarafında çalışan bir metin editörüdür. Bilinçli olarak framework, paket yöneticisi ve derleme adımı olmadan, yüksüz ve tek başına çalışacak şekilde tasarlandı. Tüm dosyalarınız tarayıcınızın yerel depolamasında (`localStorage`) tutulur, hiçbir veri bir sunucuya gönderilmez. Yazarlar, içerik üreticileri ve geliştiriciler için zengin biçimlendirilmiş Markdown veya HTML üretmeye odaklanır.
@@ -26,6 +28,8 @@ AISTACKEDIT, saf HTML, CSS ve JavaScript ile yazılmış, tamamen istemci taraf�
 - **Dışa aktarma:** Önizlemeyi panoya kopyalayın veya `.html` dosyası olarak indirin.
 
 ## Hızlı Başlangıç
+
+Hemen denemek için [canlı demoyu](https://sta-logic.github.io/AISTACKEDIT/) açın. Kendi bilgisayarınızda çalıştırmak için:
 
 1. Bu depoyu zip olarak indirin (**Code > Download ZIP**) ve klasöre çıkarın. Git kullanıyorsanız `git clone https://github.com/sta-logic/AISTACKEDIT.git` de olur.
 2. `index.html` dosyasına **çift tıklayın**.
