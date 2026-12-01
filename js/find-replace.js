@@ -74,7 +74,8 @@ function highlightInPreview() {
     let html = marked.parse(activeItem.content);
 
     // Regex ile metin içindeki kelimeleri bulup wrap et (HTML taglerini atlayarak)
-    const regex = new RegExp(`(${query})(?![^<]*>)`, 'gi');
+    const escapedQuery = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const regex = new RegExp(`(${escapedQuery})(?![^<]*>)`, 'gi');
     let matchCount = 0;
     html = html.replace(regex, (match) => {
         const className = (matchCount === currentMatchIndex) ? 'search-highlight search-highlight-active' : 'search-highlight';

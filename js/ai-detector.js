@@ -105,7 +105,7 @@ const AI_PATTERNS = [
     },
     {
         name: 'AI Newline Markers',
-        regex: /\/\/n/g,
+        regex: /(?<!:)\/\/n/g,
         example: '//n'
     },
     {
@@ -125,7 +125,7 @@ const AI_PATTERNS = [
     },
     {
         name: 'AI Section Headers',
-        regex: /^#{1,6}\s*(AI|Assistant).*$/gim,
+        regex: /^#{1,6}[ \t]+(?:AI|Assistant)(?![\p{L}\p{N}_]).*$/gimu,
         example: '### AI Output'
     }
 ];
