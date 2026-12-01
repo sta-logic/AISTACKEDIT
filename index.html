@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AISTACKEDIT v3.0</title>
+    <meta name="description" content="AISTACKEDIT v3.0 - Profesyonel Markdown ve HTML WYSIWYG düzenleme, sanal dosya sistemi, AI filigran tespiti ve gelişmiş biçimlendirme araçları sunan gelişmiş metin editörü.">
+    <meta property="og:title" content="AISTACKEDIT v3.0">
+    <meta property="og:description" content="Profesyonel Markdown ve HTML düzenleme panelleri ile donatılmış yeni nesil web metin editörü.">
+    <meta property="og:type" content="website">
+    <link rel="icon" type="image/x-icon" href="./aistackedit-favicon.ico">
+    <script src="vendor/js/tailwind.js"></script>
+    <link rel="stylesheet" href="vendor/fontawesome/css/all.min.css">
+    <link rel="stylesheet" href="css/fonts.css">
+    <script src="vendor/js/marked.min.js"></script>
+    <script src="vendor/js/turndown.js"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            coral: '#cc785c',
+                            'coral-active': '#a9583e',
+                            teal: '#5db8a6',
+                            amber: '#e8a55a'
+                        },
+                        canvas: '#faf9f5',
+                        'surface-soft': '#f5f0e8',
+                        'surface-card': '#efe9de',
+                        'surface-dark': '#181715',
+                        'surface-dark-elevated': '#252320',
+                        'surface-dark-shortkey': '#a9583e',
+                        hairline: '#e6dfd8',
+                        ink: '#141413',
+                        body: '#3d3d3a',
+                        muted: '#6c6a64',
+                        'muted-soft': '#8e8b82'
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/prism.css">
+</head>
+
+<body
+    class="bg-gray-50 text-gray-900 dark:bg-dark-bg dark:text-dark-text h-screen w-screen overflow-hidden flex flex-col select-none">
+
+    <header
+        class="h-12 bg-surface-soft dark:bg-surface-dark border-b border-hairline dark:border-surface-dark-elevated px-4 flex items-center justify-between z-20">
+        <div class="flex items-center gap-3">
+            <button id="toggleSidebarBtn"
+                class="text-muted hover:text-ink dark:hover:text-canvas p-1.5 rounded hover:bg-surface-card dark:hover:bg-surface-dark-elevated transition">
+                <i class="fas fa-bars text-lg"></i>
+            </button>
+            <div class="flex items-center gap-2">
+                <i class="fab fa-amilia text-brand-coral text-xl"></i>
+                <span class="logo-text font-bold text-sm tracking-wide uppercase">AI<span
+                        class="text-brand-coral font-black">STA</span>CKEDIT</span>
+            </div>
+            <span id="currentFileName"
+                class="text-xs bg-surface-card dark:bg-surface-dark-elevated px-2 py-1 rounded text-body dark:text-muted ml-2">welcome.md</span>
+            <span id="activePathDisplay" class="text-[11px] text-brand-coral font-mono hidden md:inline">/root</span>
+        </div>
+
+        <div class="flex items-center gap-2">
+            <div id="headerToolsGroup"
+                class="flex items-center border-r border-hairline dark:border-surface-dark-elevated pr-2 mr-2 gap-1 h-full">
+                <div
+                    class="flex items-center bg-surface-card dark:bg-surface-dark-elevated rounded overflow-hidden mr-1">
+                    <button onclick="adjustFontSize(-1)" title="Yazı Boyutunu Küçült"
+                        class="text-xs px-2 py-1 hover:bg-hairline dark:hover:bg-surface-dark transition border-r border-hairline dark:border-surface-dark">
+                        a<i class="fas fa-arrow-down ml-0.5"></i>
+                    </button>
+                    <button onclick="adjustFontSize(1)" title="Yazı Boyutunu Büyüt"
+                        class="text-xs px-2 py-1 hover:bg-hairline dark:hover:bg-surface-dark transition">
+                        A<i class="fas fa-arrow-up ml-0.5"></i>
+                    </button>
+                </div>
+
+                <button id="syncScrollBtn" onclick="toggleSyncScroll()" title="Senkron Kaydırma"
+                    class="text-xs px-2 py-1 bg-surface-card dark:bg-surface-dark-elevated hover:bg-hairline dark:hover:bg-surface-dark rounded transition flex items-center gap-1 mr-1">
+                    <i id="syncScrollIcon" class="fas fa-link"></i>
+                </button>
+
+                <div class="relative dropdown-container h-full flex items-center">
+                    <button
+                        class="text-xs px-2 py-1 bg-surface-card dark:bg-surface-dark-elevated hover:bg-hairline dark:hover:bg-surface-dark rounded transition flex items-center gap-1">
+                        <i class="fas fa-font"></i> Harf<i class="fas fa-chevron-down text-[8px]"></i>
+                    </button>
+                    <div class="dropdown-menu absolute left-0 top-full pt-1 w-40 hidden z-30">
+                        <div
+                            class="bg-canvas dark:bg-surface-dark-elevated border border-hairline dark:border-surface-dark rounded shadow-xl overflow-hidden">
+                            <button onclick="convertCase('upper')"
+                                class="w-full text-left px-3 py-2 text-xs hover:bg-surface-soft dark:hover:bg-surface-dark transition-colors">BÜYÜK
+                                HARF</button>
+                            <button onclick="convertCase('lower')"
+                                class="w-full text-left px-3 py-2 text-xs hover:bg-surface-soft dark:hover:bg-surface-dark transition-colors">küçük
+                                harf</button>
+                            <button onclick="convertCase('title')"
+                                class="w-full text-left px-3 py-2 text-xs hover:bg-surface-soft dark:hover:bg-surface-dark transition-colors border-t border-hairline dark:border-surface-dark">Başlık
+                                Düzeni</button>
+                            <button onclick="convertCase('sentence')"
+                                class="w-full text-left px-3 py-2 text-xs hover:bg-surface-soft dark:hover:bg-surface-dark transition-colors border-t border-hairline dark:border-surface-dark">Cümle
+                                Düzeni</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="relative dropdown-container h-full flex items-center">
+                    <button
+                        class="text-xs px-2 py-1 bg-surface-card dark:bg-surface-dark-elevated hover:bg-hairline dark:hover:bg-surface-dark rounded transition flex items-center gap-1">
+                        <i class="fas fa-broom"></i> Temizle <i class="fas fa-chevron-down text-[8px]"></i>
+                    </button>
+                    <div class="dropdown-menu absolute right-0 top-full pt-1 w-48 hidden z-30">
+                        <div
+                            class="bg-canvas dark:bg-surface-dark-elevated border border-hairline dark:border-surface-dark rounded shadow-xl overflow-hidden">
+                            <button onclick="cleanWhitespace('all')"
+                                class="w-full text-left px-3 py-2 text-xs hover:bg-brand-teal/5 dark:hover:bg-brand-teal/10 hover:text-brand-teal transition-colors flex items-center gap-2"><i
+                                    class="fas fa-magic w-4"></i> Hepsini Temizle</button>
+                            <button onclick="cleanWhitespace('trim')"
+                                class="w-full text-left px-3 py-2 text-xs hover:bg-brand-teal/5 dark:hover:bg-brand-teal/10 hover:text-brand-teal border-b border-hairline dark:border-surface-dark transition-colors flex items-center gap-2"><i
+                                    class="fas fa-align-left w-4"></i> Satır Başı/Sonu</button>
+                            <button onclick="cleanWhitespace('internal')"
+                                class="w-full text-left px-3 py-2 text-xs hover:bg-brand-teal/5 dark:hover:bg-brand-teal/10 hover:text-brand-teal border-b border-hairline dark:border-surface-dark transition-colors flex items-center gap-2"><i
+                                    class="fas fa-arrows-alt-h w-4"></i> Kelime Arası</button>
+                            <button onclick="cleanWhitespace('lines')"
+                                class="w-full text-left px-3 py-2 text-xs hover:bg-brand-teal/5 dark:hover:bg-brand-teal/10 hover:text-brand-teal border-b border-hairline dark:border-surface-dark transition-colors flex items-center gap-2"><i
+                                    class="fas fa-paragraph w-4"></i> Fazla Satırlar</button>
+                            <button onclick="normalizeLineBreaks()"
+                                class="w-full text-left px-3 py-2 text-xs hover:bg-brand-teal/5 dark:hover:bg-brand-teal/10 hover:text-brand-teal transition-colors flex items-center gap-2"><i
+                                    class="fas fa-level-down-alt w-4 rotate-90"></i> Satır Sonlarını Eşitle</button>
+                            <button onclick="cleanAIWatermarks()"
+                                class="w-full text-left px-3 py-2 text-xs border-t border-hairline dark:border-surface-dark hover:bg-brand-teal/5 dark:hover:bg-brand-teal/10 hover:text-brand-teal transition-colors flex items-center gap-2"><i
+                                    class="fas fa-robot w-4"></i> AI İzlerini Temizle</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI Gözcü: kompakt durum ikonu (yeşil sabit = temiz, kırmızı yanıp sönen + sayı = iz var; tıklayınca izlere gider; silmek için Temizle menüsü veya Ctrl+Enter) -->
+            <button id="aiGuardBtn" onclick="handleAIGuardClick()" class="ai-guard-btn clean"
+                title="Metin Temiz — AI Gözcü aktif">
+                <svg xmlns="http://www.w3.org/2000/svg" height="20px" viewBox="0 -960 960 960" width="20px"
+                    fill="currentColor">
+                    <path
+                        d="m40-120 440-760 440 760H40Zm138-80h604L480-720 178-200Zm330.5-51.5Q520-263 520-280t-11.5-28.5Q497-320 480-320t-28.5 11.5Q440-297 440-280t11.5 28.5Q463-240 480-240t28.5-11.5ZM440-360h80v-200h-80v200Zm40-100Z" />
+                </svg>
+                <span id="aiGuardCount" class="ai-guard-count hidden"></span>
+            </button>
+
+            <!-- View Mode Controls -->
+            <div id="viewModeGroup" class="flex items-center bg-surface-card dark:bg-surface-dark-elevated rounded px-1 py-0.5 gap-1 ml-2">
+                <button id="viewSplitBtn" onclick="setViewMode('split')"
+                    class="view-mode-btn p-1.5 text-xs text-brand-coral hover:bg-hairline dark:hover:bg-surface-dark rounded transition"
+                    title="İkili Ekran (Split)"><i class="fas fa-columns"></i></button>
+                <button id="viewFocusBtn" onclick="setViewMode('focus')"
+                    class="view-mode-btn p-1.5 text-xs text-muted hover:bg-hairline dark:hover:bg-surface-dark rounded transition"
+                    title="Odak Modu (Sadece Sol)"><i class="fas fa-expand"></i></button>
+                <button id="viewReadingBtn" onclick="setViewMode('reading')"
+                    class="view-mode-btn p-1.5 text-xs text-brand-teal hover:bg-hairline dark:hover:bg-surface-dark rounded transition"
+                    title="Okuma Modu (Sadece Sağ)"><i class="fas fa-book-open"></i></button>
+            </div>
+
+            <!-- Mobil Araçlar (⋯) Menüsü — yalnızca mobil kırılımda görünür -->
+            <div id="mobileToolsContainer" class="mobile-only relative dropdown-container h-full items-center">
+                <button
+                    class="text-sm px-3 py-1.5 bg-surface-card dark:bg-surface-dark-elevated hover:bg-hairline dark:hover:bg-surface-dark rounded transition flex items-center"
+                    title="Araçlar">
+                    <i class="fas fa-ellipsis-v"></i>
+                </button>
+                <div id="mobileToolsMenu" class="dropdown-menu absolute right-0 top-full pt-1 w-56 hidden z-30">
+                    <div
+                        class="bg-canvas dark:bg-surface-dark-elevated border border-hairline dark:border-surface-dark rounded shadow-xl overflow-hidden">
+                        <div class="px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-muted bg-surface-soft dark:bg-surface-dark border-b border-hairline dark:border-surface-dark">
+                            Yazı Boyutu</div>
+                        <div class="flex border-b border-hairline dark:border-surface-dark" data-keep-open>
+                            <button onclick="adjustFontSize(-1)"
+                                class="flex-1 px-3 py-2.5 text-xs hover:bg-surface-soft dark:hover:bg-surface-dark transition-colors border-r border-hairline dark:border-surface-dark">
+                                a<i class="fas fa-arrow-down ml-1"></i> Küçült</button>
+                            <button onclick="adjustFontSize(1)"
+                                class="flex-1 px-3 py-2.5 text-xs hover:bg-surface-soft dark:hover:bg-surface-dark transition-colors">
+                                A<i class="fas fa-arrow-up ml-1"></i> Büyüt</button>
+                        </div>
+                        <div class="px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-muted bg-surface-soft dark:bg-surface-dark border-b border-hairline dark:border-surface-dark">
+                            Harf Dönüşümü</div>
+                        <button onclick="convertCase('upper')"
+                            class="w-full text-left px-3 py-2.5 text-xs hover:bg-surface-soft dark:hover:bg-surface-dark transition-colors">BÜYÜK HARF</button>
+                        <button onclick="convertCase('lower')"
+                            class="w-full text-left px-3 py-2.5 text-xs hover:bg-surface-soft dark:hover:bg-surface-dark transition-colors">küçük harf</button>
+                        <button onclick="convertCase('title')"
+                            class="w-full text-left px-3 py-2.5 text-xs hover:bg-surface-soft dark:hover:bg-surface-dark transition-colors">Başlık Düzeni</button>
+                        <button onclick="convertCase('sentence')"
+                            class="w-full text-left px-3 py-2.5 text-xs hover:bg-surface-soft dark:hover:bg-surface-dark transition-colors border-b border-hairline dark:border-surface-dark">Cümle Düzeni</button>
+                        <div class="px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-muted bg-surface-soft dark:bg-surface-dark border-b border-hairline dark:border-surface-dark">
+                            Temizlik</div>
+                        <button onclick="cleanWhitespace('all')"
+                            class="w-full text-left px-3 py-2.5 text-xs hover:bg-brand-teal/5 dark:hover:bg-brand-teal/10 hover:text-brand-teal transition-colors flex items-center gap-2"><i
+                                class="fas fa-magic w-4"></i> Hepsini Temizle</button>
+                        <button onclick="cleanWhitespace('trim')"
+                            class="w-full text-left px-3 py-2.5 text-xs hover:bg-brand-teal/5 dark:hover:bg-brand-teal/10 hover:text-brand-teal transition-colors flex items-center gap-2"><i
+                                class="fas fa-align-left w-4"></i> Satır Başı/Sonu</button>
+                        <button onclick="cleanWhitespace('internal')"
+                            class="w-full text-left px-3 py-2.5 text-xs hover:bg-brand-teal/5 dark:hover:bg-brand-teal/10 hover:text-brand-teal transition-colors flex items-center gap-2"><i
+                                class="fas fa-arrows-alt-h w-4"></i> Kelime Arası</button>
+                        <button onclick="cleanWhitespace('lines')"
+                            class="w-full text-left px-3 py-2.5 text-xs hover:bg-brand-teal/5 dark:hover:bg-brand-teal/10 hover:text-brand-teal transition-colors flex items-center gap-2"><i
+                                class="fas fa-paragraph w-4"></i> Fazla Satırlar</button>
+                        <button onclick="normalizeLineBreaks()"
+                            class="w-full text-left px-3 py-2.5 text-xs hover:bg-brand-teal/5 dark:hover:bg-brand-teal/10 hover:text-brand-teal transition-colors flex items-center gap-2"><i
+                                class="fas fa-level-down-alt w-4 rotate-90"></i> Satır Sonlarını Eşitle</button>
+                            <button onclick="cleanAIWatermarks()"
+                                class="w-full text-left px-3 py-2.5 text-xs border-t border-hairline dark:border-surface-dark hover:bg-brand-teal/5 dark:hover:bg-brand-teal/10 hover:text-brand-teal transition-colors flex items-center gap-2"><i
+                                    class="fas fa-robot w-4"></i> AI İzlerini Temizle</button>
+                    </div>
+                </div>
+            </div>
+
+            <button id="themeToggleBtn"
+                class="text-muted hover:text-ink dark:hover:text-canvas p-1.5 rounded ml-2 transition">
+                <i id="themeIcon" class="fas fa-sun"></i>
+            </button>
+        </div>
+    </header>
+
+    <div class="flex-1 flex overflow-hidden relative">
+
+        <aside id="sidebar"
+            class="sidebar w-64 bg-surface-soft dark:bg-surface-dark border-r border-hairline dark:border-surface-dark-elevated flex flex-col h-full z-10">
+            <div
+                class="p-3 border-b border-hairline dark:border-surface-dark-elevated flex items-center justify-between bg-surface-card/30 dark:bg-transparent">
+                <span class="text-xs font-bold uppercase tracking-wider text-muted">Dosya Ağacı</span>
+                <div class="flex gap-1">
+                    <button onclick="showFileMenu()"
+                        class="p-1 text-xs hover:bg-hairline dark:hover:bg-surface-dark-elevated text-brand-coral rounded transition"
+                        title="Yeni Dosya">+📄</button>
+                    <button onclick="showFolderMenu()"
+                        class="p-1 text-xs hover:bg-hairline dark:hover:bg-surface-dark-elevated text-brand-amber rounded transition"
+                        title="Yeni Klasör">+📁</button>
+                    <button onclick="exportWorkspace()"
+                        class="p-1 text-xs hover:bg-hairline dark:hover:bg-surface-dark-elevated text-brand-teal rounded transition"
+                        title="Projeyi İndir"><i class="fas fa-download"></i></button>
+                    <button onclick="importWorkspace()"
+                        class="p-1 text-xs hover:bg-hairline dark:hover:bg-surface-dark-elevated text-blue-500 rounded transition"
+                        title="Projeyi Yükle"><i class="fas fa-upload"></i></button>
+                    <button onclick="confirmClearWorkspace()"
+                        class="p-1 text-xs hover:bg-hairline dark:hover:bg-surface-dark-elevated text-red-500 rounded transition"
+                        title="Çalışma Alanını Sıfırla"><i class="fas fa-broom"></i></button>
+                </div>
+            </div>
+            <div id="fileTreeContainer" class="flex-1 overflow-y-auto p-2 text-sm select-none"></div>
+        </aside>
+
+        <!-- Mobil Drawer Karartma Katmanı (Backdrop) -->
+        <div id="sidebarBackdrop" onclick="setMobileSidebar(false)"></div>
+
+        <main class="flex-1 flex flex-col overflow-hidden bg-canvas dark:bg-surface-dark">
+            <!-- Sekme Çubuğu (Tabs Bar) -->
+            <div id="tabsBar" class="h-9 bg-surface-soft dark:bg-surface-dark border-b border-hairline dark:border-surface-dark-elevated flex items-center overflow-x-auto scrollbar-none px-4 select-none"></div>
+
+            <!-- Ana Paneller Kapsayıcısı -->
+            <div class="flex-1 flex overflow-hidden relative">
+
+            <section id="leftPanel"
+                class="panel-anim flex-1 flex flex-col border-r border-hairline dark:border-surface-dark-elevated min-w-[10%] relative overflow-hidden">
+                <div
+                    class="h-10 bg-surface-soft dark:bg-surface-dark border-b border-hairline dark:border-surface-dark-elevated px-3 flex items-center justify-between">
+                    <select id="leftModeSelect" onchange="handleMatrixChange('left')"
+                        class="bg-canvas dark:bg-surface-dark-elevated text-xs text-ink dark:text-canvas border border-hairline dark:border-surface-dark rounded px-2 py-1 outline-none cursor-pointer font-medium">
+                        <option value="markdown" selected>Markdown Kaynak</option>
+                        <option value="html">HTML Kodu</option>
+                        <option value="wysiwyg">WYSIWYG Editör</option>
+                    </select>
+                    <div class="flex gap-0.5 border border-hairline dark:border-surface-dark rounded bg-canvas dark:bg-surface-dark-elevated px-1 py-0.5"
+                        id="editorToolbar">
+                        <button onclick="injectFormat('bold')"
+                            class="px-2 py-0.5 text-xs hover:bg-surface-soft dark:hover:bg-surface-dark rounded text-muted hover:text-ink dark:hover:text-canvas transition"
+                            title="Kalın (Ctrl+B)"><i class="fas fa-bold"></i></button>
+                        <button onclick="injectFormat('italic')"
+                            class="px-2 py-0.5 text-xs hover:bg-surface-soft dark:hover:bg-surface-dark rounded text-muted hover:text-ink dark:hover:text-canvas transition"
+                            title="İtalik (Ctrl+I)"><i class="fas fa-italic"></i></button>
+                        <button onclick="injectFormat('h1')"
+                            class="px-1.5 py-0.5 text-xs hover:bg-surface-soft dark:hover:bg-surface-dark rounded text-muted hover:text-ink dark:hover:text-canvas font-bold transition"
+                            title="H1 (Ctrl+Shift+H)">H1</button>
+                        <button onclick="injectFormat('h2')"
+                            class="px-1.5 py-0.5 text-xs hover:bg-surface-soft dark:hover:bg-surface-dark rounded text-muted hover:text-ink dark:hover:text-canvas font-bold transition"
+                            title="H2">H2</button>
+                        <button onclick="injectFormat('ul')"
+                            class="px-2 py-0.5 text-xs hover:bg-surface-soft dark:hover:bg-surface-dark rounded text-muted hover:text-ink dark:hover:text-canvas transition"
+                            title="Sırasız Liste (Ctrl+Shift+U)"><i class="fas fa-list-ul"></i></button>
+                        <button onclick="injectFormat('ol')"
+                            class="px-2 py-0.5 text-xs hover:bg-surface-soft dark:hover:bg-surface-dark rounded text-muted hover:text-ink dark:hover:text-canvas transition"
+                            title="Sıralı Liste (Ctrl+Shift+O)"><i class="fas fa-list-ol"></i></button>
+                        <button onclick="injectFormat('code')"
+                            class="px-2 py-0.5 text-xs hover:bg-surface-soft dark:hover:bg-surface-dark rounded text-muted hover:text-ink dark:hover:text-canvas transition"
+                            title="Kod Bloğu (Ctrl+Shift+K)"><i class="fas fa-code"></i></button>
+                        <button onclick="injectFormat('quote')"
+                            class="px-2 py-0.5 text-xs hover:bg-surface-soft dark:hover:bg-surface-dark rounded text-muted hover:text-ink dark:hover:text-canvas transition"
+                            title="Alıntı (Ctrl+Shift+Q)"><i class="fas fa-quote-right"></i></button>
+                        <button onclick="injectFormat('table')"
+                            class="px-2 py-0.5 text-xs hover:bg-surface-soft dark:hover:bg-surface-dark rounded text-muted hover:text-ink dark:hover:text-canvas transition"
+                            title="Tablo Ekle (Alt+T)"><i class="fas fa-table"></i></button>
+                    </div>
+                </div>
+                <div class="flex-1 relative overflow-hidden">
+                    <textarea id="leftTextarea"
+                        class="w-full h-full p-4 bg-surface-soft dark:bg-surface-dark text-body dark:text-muted font-mono text-sm resize-none outline-none overflow-y-auto leading-relaxed"
+                        placeholder="AISTA ile yazmaya başlayın..."></textarea>
+                    <div id="leftWysiwyg" contenteditable="true"
+                        class="w-full h-full p-4 bg-surface-soft dark:bg-surface-dark text-body dark:text-muted prose dark:prose-invert max-w-none outline-none overflow-y-auto hidden">
+                    </div>
+                </div>
+                <div id="leftStatusBar"
+                    class="h-6 bg-surface-soft dark:bg-surface-dark border-t border-hairline dark:border-surface-dark-elevated text-[11px] px-3 flex items-center justify-between text-muted">
+                    <span id="leftMetrics">Satır: 0 | Kelime: 0</span>
+                    <div class="flex items-center gap-3">
+                        <button onclick="toggleHistoryPanel()" class="hover:text-brand-coral transition flex items-center gap-1 cursor-pointer font-bold text-muted hover:text-brand-coral" title="Dosya Sürüm Geçmişi">
+                            <i class="fas fa-history"></i> Sürüm Geçmişi
+                        </button>
+                        <span class="font-mono uppercase tracking-tighter" id="leftBytes">0 Bytes</span>
+                    </div>
+                </div>
+
+                <!-- Yerel Sürüm Geçmişi (Autosave Snapshots) Paneli -->
+                <div id="historyPanel" class="hidden">
+                    <div class="flex items-center justify-between border-b border-hairline dark:border-surface-dark-elevated pb-2 mb-2">
+                        <span class="font-bold text-xs uppercase text-muted">Sürüm Geçmişi</span>
+                        <button onclick="toggleHistoryPanel()" class="text-xs text-muted hover:text-brand-coral transition"><i class="fas fa-times"></i></button>
+                    </div>
+                    <div id="historyContent" class="space-y-2 overflow-y-auto max-h-[calc(100%-40px)]"></div>
+                </div>
+            </section>
+
+            <section id="rightPanel" class="panel-anim flex-1 flex flex-col min-w-[10%]">
+                <div
+                    class="h-10 bg-surface-soft dark:bg-surface-dark border-b border-hairline dark:border-surface-dark-elevated px-3 flex items-center justify-between">
+                    <select id="rightModeSelect" onchange="handleMatrixChange('right')"
+                        class="bg-canvas dark:bg-surface-dark-elevated text-xs text-ink dark:text-canvas border border-hairline dark:border-surface-dark rounded px-2 py-1 outline-none cursor-pointer font-medium">
+                        <option value="markdown">Markdown Kaynak</option>
+                        <option value="html">HTML Kodu</option>
+                        <option value="wysiwyg" selected>Canlı Önizleme (Rendered)</option>
+                    </select>
+                    <div id="previewToolbar" class="flex items-center gap-1">
+                        <button onclick="showShortcuts()"
+                            class="px-2 py-1 text-[17px] bg-canvas dark:bg-surface-dark-elevated border border-hairline dark:border-surface-dark hover:bg-surface-soft dark:hover:bg-surface-dark hover:text-brand-amber rounded transition flex items-center gap-1 font-bold text-muted"
+                            title="Klavye Kısayolları">
+                            <i class="fas fa-keyboard"></i>
+                        </button>
+                        <button onclick="toggleToC()"
+                            class="px-2 py-1 text-[14px] bg-canvas dark:bg-surface-dark-elevated border border-hairline dark:border-surface-dark hover:bg-surface-soft dark:hover:bg-surface-dark hover:text-brand-amber rounded transition flex items-center gap-1 font-bold text-muted"
+                            title="İçindekiler Tablosu">
+                            <i class="fas fa-list-ul"></i> ToC
+                        </button>
+                        <button onclick="copyToClipboard(this)"
+                            class="px-2 py-1 text-[14px] bg-canvas dark:bg-surface-dark-elevated border border-hairline dark:border-surface-dark hover:bg-surface-soft dark:hover:bg-surface-dark hover:text-brand-coral rounded transition flex items-center gap-1 font-bold text-muted"
+                            title="Panoya Kopyala">
+                            <i class="fas fa-copy"></i> Kopyala
+                        </button>
+                        <button onclick="downloadRendered()"
+                            class="px-2 py-1 text-[14px] bg-canvas dark:bg-surface-dark-elevated border border-hairline dark:border-surface-dark hover:bg-surface-soft dark:hover:bg-surface-dark hover:text-brand-teal rounded transition flex items-center gap-1 font-bold text-muted"
+                            title="HTML Olarak İndir">
+                            <i class="fas fa-download"></i> İndir
+                        </button>
+                    </div>
+                </div>
+                <div class="flex-1 relative overflow-hidden">
+                    <textarea id="rightTextarea"
+                        class="w-full h-full p-4 bg-canvas dark:bg-surface-dark-elevated text-body dark:text-muted font-mono text-sm resize-none outline-none overflow-y-auto leading-relaxed hidden"
+                        placeholder="AISTA HTML / MD Engine..."></textarea>
+                    <div id="rightWysiwyg" contenteditable="true"
+                        class="w-full h-full p-4 bg-canvas dark:bg-surface-dark-elevated text-body dark:text-muted prose dark:prose-invert max-w-none outline-none overflow-y-auto">
+                    </div>
+                    <div id="tocPanel" class="hidden md:block">
+                        <div
+                            class="font-bold uppercase tracking-wider text-[9px] text-muted mb-2 border-b border-hairline pb-1">
+                            İçindekiler</div>
+                        <div id="tocContent"></div>
+                    </div>
+                </div>
+                <div id="rightStatusBar"
+                    class="h-6 bg-surface-soft dark:bg-surface-dark border-t border-hairline dark:border-surface-dark-elevated text-[11px] px-3 flex items-center justify-between text-muted">
+                    <span>DOM Senkronizasyonu Stabil</span>
+                    <span class="font-mono text-brand-coral font-bold uppercase tracking-tighter">RENDERED
+                        CONTENT</span>
+                </div>
+            </section>
+
+            </div> <!-- /Ana Paneller Kapsayıcısı -->
+        </main>
+    </div>
+
+    <!-- Hidden Import Input -->
+    <input type="file" id="importFileInput" accept=".json" style="display: none;">
+
+    <!-- Find & Replace Panel -->
+    <div id="findReplacePanel" class="find-replace-panel">
+        <div class="flex items-center justify-between mb-1">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-muted">Bul ve Değiştir</span>
+            <button onclick="toggleFindReplace(false)" class="text-muted hover:text-brand-coral transition">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <div class="find-input-group">
+            <input type="text" id="findInput" placeholder="Aranacak metin..." oninput="onFindInput()">
+            <span id="findCount" class="find-count">0/0</span>
+            <button onclick="findNext()" class="find-btn" title="Sonraki"><i class="fas fa-chevron-down"></i></button>
+            <button onclick="findPrev()" class="find-btn" title="Önceki"><i class="fas fa-chevron-up"></i></button>
+        </div>
+
+        <div id="replaceSection" class="flex flex-col gap-2">
+            <div class="find-input-group">
+                <input type="text" id="replaceInput" placeholder="Yeni metin...">
+            </div>
+            <div class="flex gap-2">
+                <button onclick="replaceNext()"
+                    class="flex-1 py-1.5 text-[11px] font-bold bg-surface-card dark:bg-surface-dark-elevated hover:bg-hairline dark:hover:bg-surface-dark rounded transition border border-hairline dark:border-surface-dark">DEĞİŞTİR</button>
+                <button onclick="replaceAll()"
+                    class="flex-1 py-1.5 text-[11px] font-bold bg-brand-coral/10 text-brand-coral hover:bg-brand-coral/20 rounded transition border border-brand-coral/20">HEPSİNİ
+                    DEĞİŞTİR</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modern Modal HTML -->
+    <div id="modalOverlay" class="modal-overlay">
+        <div class="modal-content">
+            <h3 id="modalTitle" class="text-lg font-bold mb-4 dark:text-white">Diyalog</h3>
+            <div id="modalBody" class="mb-6">
+                <input type="text" id="modalInput"
+                    class="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white outline-none focus:ring-2 focus:ring-blue-500 transition"
+                    placeholder="...">
+            </div>
+            <div class="flex justify-end gap-3">
+                <button id="modalCancelBtn"
+                    class="px-4 py-2 text-sm font-medium text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition">İptal</button>
+                <button id="modalConfirmBtn"
+                    class="px-4 py-2 text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-lg shadow-lg shadow-blue-500/20 transition">Onayla</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/prism.js"></script>
+    <script src="js/vfs.js"></script>
+    <script src="js/modal.js"></script>
+    <script src="js/state.js"></script>
+    <script src="js/text-utils.js"></script>
+    <script src="js/ai-detector.js"></script>
+    <script src="js/find-replace.js"></script>
+    <script src="js/sync-engine.js"></script>
+    <script src="js/ui-controllers.js"></script>
+    <script src="js/file-tree.js"></script>
+    <script src="js/next-features.js"></script>
+    <script src="js/app.js"></script>
+
+    <!-- Mobil Panel Değiştirici Sticky Buton -->
+    <button id="mobileStickySwitcher" onclick="toggleMobilePanel()" class="fixed bottom-6 right-6 w-14 h-14 bg-brand-coral text-white rounded-full shadow-2xl items-center justify-center z-50 transition-all active:scale-95 duration-300 hover:bg-brand-coral-active border border-white/25" title="Önizlemeye Geç">
+        <i id="mobileSwitcherIcon" class="fas fa-eye text-lg"></i>
+    </button>
+</body>
+
+</html>

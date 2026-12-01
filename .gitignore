@@ -1,0 +1,34 @@
+# Gizli bilgiler
+.env
+.env.*
+*.pem
+*.key
+
+# Bagimliliklar ve derleme ciktilari
+node_modules/
+dist/
+build/
+
+# Isletim sistemi dosyalari
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor ve IDE dosyalari
+.vscode/
+.idea/
+*.swp
+*~
+
+# Loglar ve gecici dosyalar
+*.log
+*.tmp
+
+# Claude Code yerel ayarlari
+.claude/
+
+# Font Awesome indirme klasorunun kullanilmayan kalintilari (gerekenler vendor/ altinda)
+fontawesome-free-6.4.0-web/
+
+# Dahili plan notu (repoya dahil degil)
+aistackedit-documentation.md
