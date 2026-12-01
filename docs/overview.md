@@ -12,7 +12,7 @@ Aşağıdaki Mermaid diyagramı, uygulamanın çekirdek modülleri arasındaki b
 
 ```mermaid
 graph TD
-    HTML[index.html] -->|UI İskeleti & DOM Yapısı| style[css/style.css]
+    HTML[index.html] -->|UI İskeleti & DOM Yapısı| css[css/style.css]
     HTML -->|Yükler| JS_Files(js/*.js)
 
     subgraph Modüller
